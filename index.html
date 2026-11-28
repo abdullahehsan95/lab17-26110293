@@ -67,6 +67,22 @@
       text-decoration: none;
     }
 
+    .special-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--turmeric);
+      color: var(--teal);
+      padding: 12px 22px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .special-banner .special-price {
+      color: var(--terracotta);
+    }
+
     .hero {
       min-height: 390px;
       display: grid;
@@ -329,6 +345,11 @@
       <a href="#order">Order</a>
     </nav>
   </header>
+
+  <aside class="special-banner" aria-label="Today's Special">
+    <span>Today's Special: Kashmiri Chai</span>
+    <span class="special-price">Rs 280</span>
+  </aside>
 
   <main>
     <section class="hero" id="home">
