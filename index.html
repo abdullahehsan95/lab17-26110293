@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhoop Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=display" rel="stylesheet">
+  <style>
+    :root {
+      --turmeric: #E8A33D;
+      --teal: #2F4858;
+      --cream: #FFF8EC;
+      --terracotta: #C4572A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--teal);
+      font-family: "Nunito", sans-serif;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", serif;
+    }
+
+    a {
+      color: var(--terracotta);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 22px;
+    }
+
+    .brand {
+      color: var(--teal);
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav a {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 64px 22px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      font-size: clamp(2.8rem, 10vw, 5.8rem);
+      line-height: 0.95;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .sun {
+      width: 150px;
+      height: 150px;
+      border: 16px solid var(--turmeric);
+      border-radius: 50%;
+      position: absolute;
+      right: -55px;
+      top: 20px;
+    }
+
+    .sun::before,
+    .sun::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 16px;
+      background: var(--turmeric);
+      left: -72px;
+      top: 50px;
+      transform: rotate(20deg);
+    }
+
+    .sun::after {
+      left: 118px;
+      top: 50px;
+      transform: rotate(-20deg);
+    }
+
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      background: var(--turmeric);
+      color: var(--teal);
+      cursor: pointer;
+      font: 700 1rem "Nunito", sans-serif;
+      padding: 13px 24px;
+      text-decoration: none;
+    }
+
+    main,
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    section {
+      scroll-margin-top: 20px;
+    }
+
+    .menu,
+    .about,
+    .order {
+      padding: 58px 22px;
+    }
+
+    .section-heading {
+      margin: 0 0 28px;
+      text-align: center;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+    }
+
+    .menu-category {
+      margin-top: 34px;
+    }
+
+    .menu-category h3 {
+      margin: 0 0 14px;
+      color: var(--terracotta);
+      font-size: 1.45rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid var(--turmeric);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .menu-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .menu-item h4 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+    }
+
+    .menu-item p {
+      grid-column: 1 / -1;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .price {
+      color: var(--terracotta);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .about {
+      text-align: center;
+    }
+
+    .about-card {
+      border: 3px solid var(--turmeric);
+      border-radius: 28px;
+      padding: 32px 22px;
+    }
+
+    .about-card p {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .order {
+      padding-bottom: 70px;
+    }
+
+    .order-form {
+      display: grid;
+      gap: 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 800;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 2px solid var(--teal);
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--teal);
+      font: 600 1rem "Nunito", sans-serif;
+      padding: 12px 14px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid var(--turmeric);
+      outline-offset: 2px;
+    }
+
+    .error {
+      min-height: 24px;
+      margin: 0;
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
+    .confirmation {
+      max-width: 620px;
+      margin: 18px auto 0;
+      border-radius: 14px;
+      background: var(--turmeric);
+      color: var(--teal);
+      font-weight: 800;
+      padding: 14px;
+      text-align: center;
+    }
+
+    [hidden] {
+      display: none;
+    }
+
+    footer {
+      background: var(--teal);
+      color: var(--cream);
+    }
+
+    .footer-inner {
+      padding: 24px 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (min-width: 700px) {
+      .header {
+        padding-top: 26px;
+        padding-bottom: 26px;
+      }
+
+      .nav {
+        gap: 28px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .order-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .field.full,
+      .order-form .error,
+      .order-form .button {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home">Dhoop Café</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#menu">Menu</a>
+      <a href="about.html">About</a>
+      <a href="#order">Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1>Sunshine in every cup.</h1>
+        <p>Good chai. Bright mornings. A little subah joy.</p>
+        <a class="button" href="#menu">Explore the menu</a>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <h2 class="section-heading">What are you craving?</h2>
+
+      <div class="menu-category">
+        <h3>Chai &amp; Drinks</h3>
+        <div class="menu-grid">
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">☕</span>
+            <h4>Doodh Patti</h4>
+            <span class="price">Rs 180</span>
+            <p>Slow-brewed, rich, and made for sharing.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🫖</span>
+            <h4>Masala Chai</h4>
+            <span class="price">Rs 220</span>
+            <p>Warm spices in every comforting sip.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🌸</span>
+            <h4>Kashmiri Chai</h4>
+            <span class="price">Rs 280</span>
+            <p>Pink, creamy, and topped with pistachios.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Breakfast</h3>
+        <div class="menu-grid">
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🫓</span>
+            <h4>Aloo Paratha</h4>
+            <span class="price">Rs 420</span>
+            <p>A crisp paratha with a spiced potato filling.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🍛</span>
+            <h4>Halwa Poori</h4>
+            <span class="price">Rs 550</span>
+            <p>Puffy pooris with halwa and tangy chana.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🍳</span>
+            <h4>Anda Shami</h4>
+            <span class="price">Rs 650</span>
+            <p>Fluffy eggs, shami kebab, and fresh naan.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="menu-category">
+        <h3>Something Sweet</h3>
+        <div class="menu-grid">
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🍯</span>
+            <h4>Gulab Jamun</h4>
+            <span class="price">Rs 150</span>
+            <p>Soft, warm, and soaked in rose syrup.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🍫</span>
+            <h4>Chocolate Brownie</h4>
+            <span class="price">Rs 450</span>
+            <p>Fudgy chocolate with a happy crunch.</p>
+          </article>
+          <article class="menu-item">
+            <span class="menu-emoji" aria-hidden="true">🥮</span>
+            <h4>Jalebi &amp; Rabri</h4>
+            <span class="price">Rs 380</span>
+            <p>Crisp golden jalebi beside creamy rabri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <h2 class="section-heading">A sunny corner in Gulberg</h2>
+        <p>Dhoop Café is where Lahore comes for an easy subah and a proper chai. We keep things warm, fresh, and cheerful—just like a morning under the sun.</p>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <h2 class="section-heading">Place an order</h2>
+      <form class="order-form" id="order-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="03XXXXXXXXX" required>
+        </div>
+        <div class="field full">
+          <label for="item">Item choice</label>
+          <select id="item" name="item" required>
+            <option value="">Choose something tasty</option>
+            <optgroup label="Chai &amp; Drinks">
+              <option>Doodh Patti</option>
+              <option>Masala Chai</option>
+              <option>Kashmiri Chai</option>
+            </optgroup>
+            <optgroup label="Breakfast">
+              <option>Aloo Paratha</option>
+              <option>Halwa Poori</option>
+              <option>Anda Shami</option>
+            </optgroup>
+            <optgroup label="Something Sweet">
+              <option>Gulab Jamun</option>
+              <option>Chocolate Brownie</option>
+              <option>Jalebi &amp; Rabri</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+        </div>
+        <p class="error" id="error" role="alert" aria-live="polite"></p>
+        <button class="button" type="submit">Send my order</button>
+      </form>
+      <div class="confirmation" id="confirmation" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      Open 7am to 11pm daily, MM Alam Road, Gulberg, Lahore
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("order-form");
+    const phone = document.getElementById("phone");
+    const error = document.getElementById("error");
+    const confirmation = document.getElementById("confirmation");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      confirmation.hidden = true;
+
+      const phonePattern = /^03\d{9}$/;
+      if (!phonePattern.test(phone.value.trim())) {
+        error.textContent = "Please enter a valid 11-digit number starting with 03.";
+        phone.focus();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        error.textContent = "Please fill in every detail, and choose a quantity of at least 1.";
+        form.reportValidity();
+        return;
+      }
+
+      error.textContent = "";
+      const name = document.getElementById("name").value.trim();
+      const item = document.getElementById("item").value;
+      const quantity = document.getElementById("quantity").value;
+      confirmation.textContent = `Shukriya, ${name}! Your ${quantity} × ${item} order is in. We’ll have it sunny and ready!`;
+      confirmation.hidden = false;
+      form.reset();
+      document.getElementById("quantity").value = 1;
+    });
+  </script>
+</body>
+</html>
